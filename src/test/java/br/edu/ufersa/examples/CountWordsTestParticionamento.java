@@ -3,9 +3,9 @@ package br.edu.ufersa.examples;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 
-public class CountWordsTestParticionamento {
+public class CountWordsTestParticionamento{
 
-    private CountWords CountWords  = new CountWords();
+    private final CountWords CountWords  = new CountWords();
 
     @Test
     public void testCW001_EndsWithSLowerCase() {
