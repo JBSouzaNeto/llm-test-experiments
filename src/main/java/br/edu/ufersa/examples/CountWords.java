@@ -1,6 +1,6 @@
 package br.edu.ufersa.examples;
 
-public class CountWord {
+public class CountWords {
 
     public int count(String str) {
         int words = 0;
