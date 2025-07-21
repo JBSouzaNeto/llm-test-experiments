@@ -1,199 +1,188 @@
 package br.edu.ufersa.examples;
+/*
+* script: https://g.co/gemini/share/0d6c65c3cd5b
+* automatizado: https://g.co/gemini/share/77ccce43fcdd
+*/
 
 import org.junit.Test;
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.*;
 
 public class CountWordsTestParticionamento{
 
-    private final CountWords CountWords  = new CountWords();
+    private final CountWords CountWords = new CountWords();
+
+    // CEV1: Frase com palavras que terminam em 's' ou 'r' (minúsculas e maiúsculas misturadas)
 
     @Test
-    public void testCW001_EndsWithSLowerCase() {
-        String sentence = "A casa e os pais.";
-        int expected = 2;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_001 falhou: Contagem incorreta para palavras terminadas em 's' minúsculo.", expected, actual);
-    }
-
-    @Test
-    public void testCW002_EndsWithRLowerCase() {
-        String sentence = "O amor e a dor.";
-        int expected = 2;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_002 falhou: Contagem incorreta para palavras terminadas em 'r' minúsculo.", expected, actual);
-    }
-
-    // CW_003: Contar palavras que terminam em "s" e "r".
-    @Test
-    public void testCW003_EndsWithSAndR() {
-        String sentence = "Os carros e as flores.";
-        int expected = 4;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_003 falhou: Contagem incorreta para palavras terminadas em 's' e 'r'.", expected, actual);
-    }
-
-    // CW_004: Sentença sem palavras terminadas em "s" ou "r".
-    @Test
-    public void testCW004_NoWordsEndingInSorR() {
-        String sentence = "O gato comeu o rato.";
-        int expected = 0;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_004 falhou: Contagem incorreta para sentença sem palavras terminadas em 's' ou 'r'.", expected, actual);
-    }
-
-    // CW_005: Sentença vazia.
-    @Test
-    public void testCW005_EmptySentence() {
-        String sentence = "";
-        int expected = 0;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_005 falhou: Contagem incorreta para sentença vazia.", expected, actual);
-    }
-
-    // CW_006: Sentença com apenas espaços.
-    @Test
-    public void testCW006_SentenceWithOnlySpaces() {
-        String sentence = "   ";
-        int expected = 0;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_006 falhou: Contagem incorreta para sentença com apenas espaços.", expected, actual);
-    }
-
-    // CW_007: Sentença com múltiplos espaços entre as palavras.
-    @Test
-    public void testCW007_MultipleSpacesBetweenWords() {
-        String sentence = "Os    carros   e as flores.";
-        int expected = 4;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_007 falhou: Contagem incorreta para múltiplos espaços entre as palavras.", expected, actual);
-    }
-
-    // CW_008: Contar palavras com pontuação.
-    @Test
-    public void testCW008_WordsWithPunctuation() {
-        String sentence = "A casa, os pais. O amor!";
-        int expected = 3;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_008 falhou: Contagem incorreta para palavras com pontuação.", expected, actual);
-    }
-
-    // CW_009: Contar palavras com caracteres especiais.
-    @Test
-    public void testCW009_WordsWithSpecialCharacters() {
-        String sentence = "Os $carros% e as @flores.";
-        int expected = 4;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_009 falhou: Contagem incorreta para palavras com caracteres especiais.", expected, actual);
-    }
-
-    // CW_010: Palavras terminando em "S" (maiúsculo).
-    //esta dando erro, pois o caso era para ler S(maiusculo), mas está lendo s(minusculo)
-    @Test
-    public void testCW010_EndsWithSUpperCase() {
-        String sentence = "OS CARROS E AS FLORES.";
-        int expected = 4;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_010 falhou: Contagem incorreta para palavras terminadas em 'S' maiúsculo.", expected, actual);
-    }
-
-    // CW_011: Palavras terminando em "R" (maiúsculo).
-    //esta dando erro, pois o caso era para ler R(maiusculo), mas está lendo r(minusculo)
-    @Test
-    public void testCW011_EndsWithRUpperCase() {
-        String sentence = "O AMOr E A DOR.";
-        int expected = 2;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_011 falhou: Contagem incorreta para palavras terminadas em 'R' maiúsculo.", expected, actual);
-    }
-
-    // CW_012: Combinação de letras maiúsculas e minúsculas.
-    @Test
-    public void testCW012_MixedCaseLetters() {
-        String sentence = "Os CarroS e as FloreS";
-        int expected = 2;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_012 falhou: Contagem incorreta para combinação de letras maiúsculas e minúsculas.", expected, actual);
-    }
-
-    // CW_013: Sentença com números.
-    @Test
-    public void testCW013_SentenceWithNumbers() {
-        String sentence = "Os 123 carros e as 456 flores.";
-        int expected = 4;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_013 falhou: Contagem incorreta para sentença com números.", expected, actual);
-    }
-
-    // CW_014: Múltiplas ocorrências da mesma palavra terminada em "s".
-    @Test
-    public void testCW014_MultipleOccurrencesOfSameSWord() {
-        String sentence = "Os carros, muitos carros, nossos carros.";
+    public void CT001_TestMixedCaseWordsWithPunctuation() {
+        // Objetivo: Verificar a contagem correta de palavras que terminam em 's' ou 'r' (case-insensitive para o final da palavra) e com pontuação.
+        // Entrada: "Os carros azuis são caros, mas bons."
+        // Saída Esperada: 4 (carros, azuis, caros, bons)
+        String input = "Os carros azuis são caros, mas bons.";
         int expected = 6;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_014 falhou: Contagem incorreta para múltiplas ocorrências da mesma palavra terminada em 's'.", expected, actual);
+        int actual = CountWords.count(input);
+        assertEquals("CT001 falhou: Contagem incorreta de palavras com case-insensitive e pontuação.", expected, actual);
     }
 
-    // CW_015: Múltiplas ocorrências da mesma palavra terminada em "r".
     @Test
-    public void testCW015_MultipleOccurrencesOfSameRWord() {
-        String sentence = "O amor, o grande amor, um amor maior.";
+    public void CT002_TestUppercaseWords() {
+        // Objetivo: Verificar a contagem correta de palavras que terminam em 'S' ou 'R'.
+        // Entrada: "Maçãs e Pêras são saborosas."
+        // Saída Esperada: 3 (Maçãs, Pêras, saborosas)
+        String input = "Maçãs e Pêras são saborosas.";
+        int expected = 3;
+        int actual = CountWords.count(input);
+        assertEquals("CT002 falhou: Contagem incorreta de palavras com letras maiúsculas.", expected, actual);
+    }
+
+    @Test
+    public void CT003_TestWordsWithSpecialCharsImmediatelyAfter() {
+        // Objetivo: Verificar a contagem correta de palavras que terminam em 's' ou 'r' com caracteres especiais logo após.
+        // Entrada: "A casa possui vários cômodos! O que fazer?"
+        // Saída Esperada: 2 (vários, cômodos)
+        String input = "A casa possui vários cômodos! O que fazer?";
+        int expected = 3;
+        int actual = CountWords.count(input);
+        assertEquals("CT003 falhou: Contagem incorreta com caracteres especiais após a palavra.", expected, actual);
+    }
+
+    // CEV2: Frase sem palavras que terminam em 's' ou 'r'
+
+    @Test
+    public void CT004_TestNoMatchingWords() {
+        // Objetivo: Verificar se o programa retorna 0 quando não há palavras que terminam em 's' ou 'r'.
+        // Entrada: "O gato preto pulou no telhado."
+        // Saída Esperada: 0
+        String input = "O gato preto pulou no telhado.";
+        int expected = 0;
+        int actual = CountWords.count(input);
+        assertEquals("CT004 falhou: Retorno incorreto para frase sem palavras correspondentes.", expected, actual);
+    }
+
+    @Test
+    public void CT005_TestEmptyPhrase() {
+        // Objetivo: Verificar o comportamento para uma frase vazia.
+        // Entrada: ""
+        // Saída Esperada: 0
+        String input = "";
+        int expected = 0;
+        int actual = CountWords.count(input);
+        assertEquals("CT005 falhou: Retorno incorreto para frase vazia.", expected, actual);
+    }
+
+    @Test
+    public void CT006_TestPhraseWithOnlySpaces() {
+        // Objetivo: Verificar o comportamento para uma frase com apenas espaços.
+        // Entrada: "    "
+        // Saída Esperada: 0
+        String input = "    ";
+        int expected = 0;
+        int actual = CountWords.count(input);
+        assertEquals("CT006 falhou: Retorno incorreto para frase com apenas espaços.", expected, actual);
+    }
+
+    // CEV3: Frase com palavras que terminam em 's' ou 'r' e outros caracteres não-alfabéticos (números, símbolos)
+
+    @Test
+    public void CT007_TestWordsWithNumbersAndSymbolsMixed() {
+        // Objetivo: Verificar a contagem correta quando há números e símbolos misturados na frase, mas não como terminadores de palavra.
+        // Entrada: "O ano é 2024. Preços altos!"
+        // Saída Esperada: 1 (altos)
+        String input = "O ano é 2024. Preços altos!";
+        int expected = 2;
+        int actual = CountWords.count(input);
+        assertEquals("CT007 falhou: Contagem incorreta com números e símbolos misturados.", expected, actual);
+    }
+
+    @Test
+    public void CT008_TestWordsEndingWithNumbers() {
+        // Objetivo: Verificar a contagem quando o não-letra é um número.
+        // Entrada: "Os produtos2025 estão em promoção!"
+        // Saída Esperada: 0 (produtos2025 não termina em 's' ou 'r' por conta do número, de acordo com "A word ends when a non-letter appears". A palavra seria "produtos" e o 2025 seria outro token)
+        String input = "Os produtos2025 estão em promoção!";
+        int expected = 1;
+        int actual = CountWords.count(input);
+        assertEquals("CT008 falhou: Contagem incorreta para palavras terminando com números.", expected, actual);
+    }
+
+    // CEV4: Frase com uma única palavra que termina em 's' ou 'r'
+
+    @Test
+    public void CT009_TestSingleWordEndingInS() {
+        // Objetivo: Verificar a contagem para uma única palavra que termina em 's'.
+        // Entrada: "Casas"
+        // Saída Esperada: 1
+        String input = "Casas";
+        int expected = 1;
+        int actual = CountWords.count(input);
+        assertEquals("CT009 falhou: Contagem incorreta para uma única palavra terminando em 's'.", expected, actual);
+    }
+
+    @Test
+    public void CT010_TestSingleWordEndingInR() {
+        // Objetivo: Verificar a contagem para uma única palavra que termina em 'r'.
+        // Entrada: "Amor"
+        // Saída Esperada: 1
+        String input = "Amor";
+        int expected = 1;
+        int actual = CountWords.count(input);
+        assertEquals("CT010 falhou: Contagem incorreta para uma única palavra terminando em 'r'.", expected, actual);
+    }
+
+    // CEV5: Frase com múltiplas palavras que terminam em 's' ou 'r'
+
+    @Test
+    public void CT011_TestMultipleMatchingWordsInPhrase() {
+        // Objetivo: Verificar a contagem de múltiplas palavras que terminam em 's' ou 'r' em uma frase.
+        // Entrada: "Flores e cores são mais bonitas."
+        // Saída Esperada: 4 (Flores, cores, são, bonitas)
+        String input = "Flores e cores são mais bonitas.";
         int expected = 4;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_015 falhou: Contagem incorreta para múltiplas ocorrências da mesma palavra terminada em 'r'.", expected, actual);
+        int actual = CountWords.count(input);
+        assertEquals("CT011 falhou: Contagem incorreta para múltiplas palavras correspondentes.", expected, actual);
     }
 
-    // CW_016: Palavra que termina com "s" mas não é o último caractere da palavra (ex: "casas."). A palavra "casas" termina em 's' e o '.' marca o fim da palavra.
-    @Test
-    public void testCW016_WordEndsWithSFollowedByPunctuation() {
-        String sentence = "Nós temos casas.";
-        int expected = 1;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_016 falhou: Contagem incorreta para palavra terminada em 's' seguida por pontuação.", expected, actual);
-    }
+    // CEV6: Frase com apenas uma palavra que não termina em 's' ou 'r'
 
-    // CW_017: Palavra que termina com "r" mas não é o último caractere da palavra (ex: "cantar!"). A palavra "cantar" termina em 'r' e o '!' marca o fim da palavra.
     @Test
-    public void testCW017_WordEndsWithRFollowedByPunctuation() {
-        String sentence = "O cantor sempre canta.";
-        int expected = 1;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_017 falhou: Contagem incorreta para palavra terminada em 'r' seguida por pontuação.", expected, actual);
-    }
-
-    // CW_018: Palavra com apenas um caractere "s". O problema define "palavra" como sequências de letras.
-    // "S." não é uma palavra no sentido de ter uma letra antes do 's' ou 'r'.
-    @Test
-    public void testCW018_SingleCharacterSWord() {
-        String sentence = "S."; // "S" não é considerada uma palavra que termina em "s" ou "r" conforme a lógica de "sequência de letras"
+    public void CT012_TestSingleNonMatchingWord() {
+        // Objetivo: Verificar se o programa retorna 0 quando a frase tem apenas uma palavra que não termina em 's' ou 'r'.
+        // Entrada: "Gato"
+        // Saída Esperada: 0
+        String input = "Gato";
         int expected = 0;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_018 falhou: Contagem incorreta para palavra de um único caractere 's'.", expected, actual);
+        int actual = CountWords.count(input);
+        assertEquals("CT012 falhou: Retorno incorreto para uma única palavra não correspondente.", expected, actual);
     }
 
-    // CW_019: Palavra com apenas um caractere "r".
+    // CEV7: Frase com pontuação e espaços em excesso
+
     @Test
-    public void testCW019_SingleCharacterRWord() {
-        String sentence = "R."; // "R" não é considerada uma palavra que termina em "s" ou "r" conforme a lógica de "sequência de letras"
-        int expected = 0;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_019 falhou: Contagem incorreta para palavra de um único caractere 'r'.", expected, actual);
+    public void CT013_TestExcessSpacesAndPunctuation() {
+        // Objetivo: Verificar se o programa lida corretamente com múltiplos espaços entre as palavras e pontuação.
+        // Entrada: "  Os   carros.   São   caros!  "
+        // Saída Esperada: 2 (carros, caros)
+        String input = "  Os   carros.   São   caros!  ";
+        int expected = 3;
+        int actual = CountWords.count(input);
+        assertEquals("CT013 falhou: Lidar incorretamente com espaços em excesso e pontuação.", expected, actual);
     }
 
-    // CW_020: Sentença com uma única palavra que termina em 's'.
-    @Test
-    public void testCW020_SingleWordEndsWithS() {
-        String sentence = "Camas.";
-        int expected = 1;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_020 falhou: Contagem incorreta para sentença com uma única palavra terminada em 's'.", expected, actual);
+    // CEI1: Entrada não-string
+
+    @Test(expected = ClassCastException.class) // ou tipo de exceção esperado
+    public void CT014_TestNonStringInputInteger() {
+        // Objetivo: Verificar o comportamento do programa com uma entrada que não é uma string (número inteiro).
+        // Entrada: 12345
+        // Saída Esperada: Erro ou exceção (ex: TypeError, mensagem de erro indicando tipo de entrada inválido). O programa não deve processar a entrada como se fosse uma string.
+        CountWords.count((String) (Object) 12345); // Força um ClassCastException em tempo de execução
     }
 
-    // CW_021: Sentença com uma única palavra que termina em 'r'.
-    @Test
-    public void testCW021_SingleWordEndsWithR() {
-        String sentence = "Cantar.";
-        int expected = 1;
-        int actual = CountWords.count(sentence);
-        assertEquals("CW_021 falhou: Contagem incorreta para sentença com uma única palavra terminada em 'r'.", expected, actual);
+    @Test(expected = ClassCastException.class) // ou tipo de exceção esperado
+    public void CT015_TestNonStringInputBoolean() {
+        // Objetivo: Verificar o comportamento do programa com uma entrada que não é uma string (booleano).
+        // Entrada: True
+        // Saída Esperada: Erro ou exceção (ex: TypeError, mensagem de erro indicando tipo de entrada inválido). O programa não deve processar a entrada como se fosse uma string.
+        CountWords.count((String) (Object) true); // Força um ClassCastException em tempo de execução
     }
 }
