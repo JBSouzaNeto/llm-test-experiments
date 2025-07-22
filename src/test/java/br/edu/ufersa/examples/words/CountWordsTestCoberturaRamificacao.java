@@ -1,9 +1,8 @@
-package br.edu.ufersa.examples;
+package br.edu.ufersa.examples.words;
 /*
  * script: https://g.co/gemini/share/bbf4384a969a
  * automatizado: https://g.co/gemini/share/85172b08f9b0
  */
-import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
 

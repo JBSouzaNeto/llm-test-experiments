@@ -1,4 +1,4 @@
-package br.edu.ufersa.examples;
+package br.edu.ufersa.examples.words;
 /*
  * script:https://g.co/gemini/share/29a372a26978
  * automatizado:https://g.co/gemini/share/3bbea80ba601

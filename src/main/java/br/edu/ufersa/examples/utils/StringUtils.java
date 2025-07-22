@@ -1,9 +1,9 @@
-package br.edu.ufersa.examples;
+package br.edu.ufersa.examples.utils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class substringsBetween {
+public class StringUtils {
 
     private static final String[] EMPTY_STRING_ARRAY = new String[0];
 
@@ -22,7 +22,7 @@ public class substringsBetween {
      */
     public static String[] substringsBetween(final String str, final String open, final String close) {
         if (str == null || isEmpty(open) || isEmpty(close)) {
-            return null;
+            return new String[0];
         }
         final int strLen = str.length();
         if (strLen == 0) {

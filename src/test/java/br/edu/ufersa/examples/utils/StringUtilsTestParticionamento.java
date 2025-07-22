@@ -1,4 +1,4 @@
-package br.edu.ufersa.examples;
+package br.edu.ufersa.examples.utils;
 /*
  * script: https://g.co/gemini/share/dce2fd0920f4
  * automatizado: https://g.co/gemini/share/e08761824875
@@ -6,10 +6,10 @@ package br.edu.ufersa.examples;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import java.util.Arrays;
-import java.util.List;
-public class SubstringsBetweenTestParticionamento {
 
-    private final substringsBetween StringProcessor = new substringsBetween();
+public class StringUtilsTestParticionamento {
+
+    private final StringUtils StringProcessor = new StringUtils();
 
     @Test
     public void TC_001_singleSubstringNormalBehavior() {
@@ -23,7 +23,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_001 falhou: Deve retornar uma única substring 'b'", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -40,7 +40,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_002 falhou: Deve retornar múltiplas substrings 'b' e 'd'", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -57,7 +57,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_003 falhou: Deve retornar uma substring vazia", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -74,7 +74,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_004 falhou: Deve retornar a substring 'abc'", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -91,7 +91,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_005 falhou: Deve retornar 'abc' e 'xyz' com tags de múltiplos caracteres", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -108,7 +108,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_006 falhou: Deve retornar null quando não há correspondência", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -125,7 +125,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_007 falhou: Deve retornar null quando há apenas a tag de abertura", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -142,7 +142,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_008 falhou: Deve retornar null quando há apenas a tag de fechamento", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -160,7 +160,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_009 falhou: Deve lidar com tags aninhadas conforme especificado (busca linear)", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -179,7 +179,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_010 falhou: Deve retornar null quando 'str' é nulo", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -196,7 +196,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: \"\" (string vazia)");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_011 falhou: Deve retornar um array vazio quando 'str' é uma string vazia", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -213,7 +213,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_012 falhou: Deve retornar null quando 'open' é nulo", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -230,7 +230,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_013 falhou: Deve retornar null quando 'open' é uma string vazia", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -247,7 +247,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_014 falhou: Deve retornar null quando 'close' é nulo", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -264,7 +264,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_015 falhou: Deve retornar null quando 'close' é uma string vazia", actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -282,7 +282,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: " + Arrays.toString(expected));
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertArrayEquals("TC_016 falhou: Deve lidar com tags idênticas e múltiplas substrings", expected, actual);
         System.out.println("Resultado: SUCESSO\n");
     }
@@ -299,7 +299,7 @@ public class SubstringsBetweenTestParticionamento {
         System.out.println("Saída Esperada: null");
         System.out.println("Ambiente de Teste: Ambiente de execução padrão.");
 
-        String[] actual = substringsBetween.substringsBetween(str, open, close);
+        String[] actual = StringUtils.substringsBetween(str, open, close);
         assertNull("TC_017 falhou: Deve retornar null quando tags idênticas não encontram substrings", actual);
         System.out.println("Resultado: SUCESSO\n");
     }

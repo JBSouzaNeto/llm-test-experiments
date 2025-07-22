@@ -1,4 +1,4 @@
-package br.edu.ufersa.examples;
+package br.edu.ufersa.examples.utils;
 /*
  * script: https://g.co/gemini/share/2b23aff25b9d
  * automatizado: https://g.co/gemini/share/e94d4e99ed12
@@ -6,12 +6,12 @@ package br.edu.ufersa.examples;
 
 import org.junit.Test;
 
-import static br.edu.ufersa.examples.substringsBetween.substringsBetween;
+import static br.edu.ufersa.examples.utils.StringUtils.substringsBetween;
 import static org.junit.Assert.*;
 
-public class SubstringsBetweenTestValorLimite {
+public class StringUtilsTestValorLimite {
 
-    private final substringsBetween substringsBetween = new substringsBetween();
+    private final StringUtils StringUtils = new StringUtils();
     /**
      * ID do Teste: TC-001
      * Objetivo: Testar str nula

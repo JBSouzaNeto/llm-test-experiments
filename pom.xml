@@ -30,7 +30,7 @@
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.7</version> <!-- Verifique a versão mais recente -->
+        <version>0.8.13</version> <!-- Verifique a versão mais recente -->
         <executions>
           <execution>
             <goals>
@@ -45,6 +45,21 @@
             </goals>
           </execution>
         </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.pitest</groupId>
+        <artifactId>pitest-maven</artifactId>
+        <version>1.20.0</version>
+        <configuration>
+          <!-- no longer required -->
+          <targetClasses>
+            <param>br.edu.ufersa.examples.*</param>
+          </targetClasses>
+          <!-- no longer required -->
+          <targetTests>
+            <param>br.edu.ufersa.examples.SubstringsBetweenTestValorLimite</param>
+          </targetTests>
+        </configuration>
       </plugin>
     </plugins>
   </build>
