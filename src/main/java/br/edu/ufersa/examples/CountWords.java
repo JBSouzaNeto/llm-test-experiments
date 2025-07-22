@@ -5,6 +5,9 @@ public class CountWords {
         int words = 0;
         char last = ' ';
 
+        // NOVO: substitui números por espaços para separar palavras grudadas com números
+        str = str.replaceAll("\\d+", " ");
+
         // NOVO: remove pontuação do final das palavras e separa letras coladas com números
         StringBuilder sb = new StringBuilder();
         String[] tokens = str.split("\\s+");
@@ -24,13 +27,14 @@ public class CountWords {
         str = sb.toString().trim(); // atualiza str com a versão limpa
 
         for (int i = 0; i < str.length(); i++) {
+            char current = str.charAt(i); //guardar o caracter atual
             if (!Character.isLetter(str.charAt(i)) && (last == 's' || last == 'r')) {
                 words++;
             }
-            last = str.charAt(i);
+            last = current; //atualiza last como caracter atual
         }
 
-        if (last == 'r' || last == 's')
+        if (Character.toLowerCase(last) == 'r' || Character.toLowerCase(last) == 's')   //verifica o ultimo caracter apos o loop
             words++;
 
         return words;
