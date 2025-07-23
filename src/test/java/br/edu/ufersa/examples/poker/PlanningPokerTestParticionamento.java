@@ -231,7 +231,7 @@ public class PlanningPokerTestParticionamento {
      * Objetivo: Testar o método com uma lista de entrada nula.
      * Entrada: null
      * Saída Esperada: Lançar uma exceção (IllegalArgumentException com mensagem específica).
-     */
+
     @Test
     public void testIdentifyExtremes_PP010_NullList() {
         // Ambiente de Teste: Java, JUnit 4
@@ -245,4 +245,5 @@ public class PlanningPokerTestParticionamento {
             assertEquals("Estimates can't be null", e.getMessage());
         }
     }
+    */
 }

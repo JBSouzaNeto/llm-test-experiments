@@ -206,9 +206,9 @@ public class PlanningPokerTestValorLimite {
      * Entrada: null
      * Saída Esperada: IllegalArgumentException
      * Ambiente: Ambiente de execução do PlanningPoker.
-     */
     @Test(expected = IllegalArgumentException.class)
     public void testAdditional_nullList() {
         planningPoker.identifyExtremes(null);
     }
+     */
 }

@@ -1,22 +1,22 @@
 package br.edu.ufersa.examples.poker;
 /*
- * script: https://g.co/gemini/share/429107e884ef
- * automatizado: https://g.co/gemini/share/ba86324c2941
+ * script: https://g.co/gemini/share/57d7f87c2556
+ * automatizado: https://g.co/gemini/share/5746899b4716
  */
-
 import org.junit.Before;
 import org.junit.Test;
+import static org.junit.Assert.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import static org.junit.Assert.*;
+import java.util.Objects;
 
 public class PlanningPokerTestCoberturaRamificacao {
     private PlanningPoker planningPoker;
 
     @Before
-    public void setup() {
+    public void setUp() {
         planningPoker = new PlanningPoker();
     }
 
@@ -27,13 +27,11 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Lançamento de IllegalArgumentException com a mensagem "Estimates can't be null".
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_NullList_PP001() {
-        try {
+    public void PP_001_testNullEstimatesList() {
+        Throwable exception = assertThrows(IllegalArgumentException.class, () -> {
             planningPoker.identifyExtremes(null);
-            fail("Expected IllegalArgumentException was not thrown.");
-        } catch (IllegalArgumentException e) {
-            assertEquals("Estimates can't be null", e.getMessage());
-        }
+        });
+        assertEquals("Estimates can't be null", exception.getMessage());
     }
 
     // Cenário 2: Lista de Estimativas com Tamanho Zero
@@ -43,13 +41,11 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Lançamento de IllegalArgumentException com a mensagem "There has to be more than 1 estimate in the list".
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_EmptyList_PP002() {
-        try {
+    public void PP_002_testEmptyEstimatesList() {
+        Throwable exception = assertThrows(IllegalArgumentException.class, () -> {
             planningPoker.identifyExtremes(new ArrayList<>());
-            fail("Expected IllegalArgumentException was not thrown.");
-        } catch (IllegalArgumentException e) {
-            assertEquals("There has to be more than 1 estimate in the list", e.getMessage());
-        }
+        });
+        assertEquals("There has to be more than 1 estimate in the list", exception.getMessage());
     }
 
     // Cenário 3: Lista de Estimativas com Tamanho Um
@@ -59,13 +55,12 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Lançamento de IllegalArgumentException com a mensagem "There has to be more than 1 estimate in the list".
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_SingleEstimateList_PP003() {
-        try {
-            planningPoker.identifyExtremes(Arrays.asList(new Estimate("Developer A", 5)));
-            fail("Expected IllegalArgumentException was not thrown.");
-        } catch (IllegalArgumentException e) {
-            assertEquals("There has to be more than 1 estimate in the list", e.getMessage());
-        }
+    public void PP_003_testSingleEstimateList() {
+        List<Estimate> estimates = Arrays.asList(new Estimate("Developer A", 5));
+        Throwable exception = assertThrows(IllegalArgumentException.class, () -> {
+            planningPoker.identifyExtremes(estimates);
+        });
+        assertEquals("There has to be more than 1 estimate in the list", exception.getMessage());
     }
 
     // Cenário 4: Duas Estimativas Diferentes (Mínimo e Máximo Distintos)
@@ -75,14 +70,11 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Arrays.asList("Developer A", "Developer B")
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_TwoDifferentEstimates_PP004() {
-        List<Estimate> estimates = Arrays.asList(
-                new Estimate("Developer A", 3),
-                new Estimate("Developer B", 8)
-        );
+    public void PP_004_testTwoDifferentEstimates() {
+        List<Estimate> estimates = Arrays.asList(new Estimate("Developer A", 3), new Estimate("Developer B", 8));
+        List<String> result = planningPoker.identifyExtremes(estimates);
         List<String> expected = Arrays.asList("Developer A", "Developer B");
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+        assertEquals(expected, result);
     }
 
     // Cenário 5: Múltiplas Estimativas (Mínimo e Máximo nos Extremos)
@@ -92,16 +84,16 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Arrays.asList("Dev B", "Dev C")
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_MultipleEstimatesExtremesClear_PP005() {
+    public void PP_005_testMultipleEstimatesExtremes() {
         List<Estimate> estimates = Arrays.asList(
                 new Estimate("Dev A", 5),
                 new Estimate("Dev B", 1),
                 new Estimate("Dev C", 8),
                 new Estimate("Dev D", 3)
         );
+        List<String> result = planningPoker.identifyExtremes(estimates);
         List<String> expected = Arrays.asList("Dev B", "Dev C");
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+        assertEquals(expected, result);
     }
 
     // Cenário 6: Múltiplas Estimativas (Mínimo e Máximo no Meio da Lista)
@@ -111,16 +103,16 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Arrays.asList("Dev B", "Dev C")
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_MultipleEstimatesExtremesMiddle_PP006() {
+    public void PP_006_testMultipleEstimatesMidListExtremes() {
         List<Estimate> estimates = Arrays.asList(
                 new Estimate("Dev A", 8),
                 new Estimate("Dev B", 1),
                 new Estimate("Dev C", 13),
                 new Estimate("Dev D", 5)
         );
+        List<String> result = planningPoker.identifyExtremes(estimates);
         List<String> expected = Arrays.asList("Dev B", "Dev C");
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+        assertEquals(expected, result);
     }
 
     // Cenário 7: Todas as Estimativas Iguais
@@ -130,15 +122,14 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Collections.emptyList()
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_AllEstimatesEqual_PP007() {
+    public void PP_007_testAllEstimatesEqual() {
         List<Estimate> estimates = Arrays.asList(
                 new Estimate("Dev A", 5),
                 new Estimate("Dev B", 5),
                 new Estimate("Dev C", 5)
         );
-        List<String> expected = Collections.emptyList();
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+        List<String> result = planningPoker.identifyExtremes(estimates);
+        assertTrue(result.isEmpty());
     }
 
     // Cenário 8: Duas Estimativas Iguais (Mínimo e Máximo Coincidentes)
@@ -148,14 +139,10 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Collections.emptyList()
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_TwoEqualEstimates_PP008() {
-        List<Estimate> estimates = Arrays.asList(
-                new Estimate("Developer A", 8),
-                new Estimate("Developer B", 8)
-        );
-        List<String> expected = Collections.emptyList();
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+    public void PP_008_testTwoEqualEstimates() {
+        List<Estimate> estimates = Arrays.asList(new Estimate("Developer A", 8), new Estimate("Developer B", 8));
+        List<String> result = planningPoker.identifyExtremes(estimates);
+        assertTrue(result.isEmpty());
     }
 
     // Cenário 9: Estimativas com Valores Negativos
@@ -165,15 +152,15 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Arrays.asList("Dev Y", "Dev Z")
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_NegativeEstimates_PP009() {
+    public void PP_009_testNegativeEstimates() {
         List<Estimate> estimates = Arrays.asList(
                 new Estimate("Dev X", -5),
                 new Estimate("Dev Y", -10),
                 new Estimate("Dev Z", 0)
         );
+        List<String> result = planningPoker.identifyExtremes(estimates);
         List<String> expected = Arrays.asList("Dev Y", "Dev Z");
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+        assertEquals(expected, result);
     }
 
     // Cenário 10: Estimativas com Valor Zero
@@ -183,14 +170,30 @@ public class PlanningPokerTestCoberturaRamificacao {
     // Saída Esperada: Arrays.asList("Dev B", "Dev C")
     // Ambiente: JDK 11+, JUnit 4.
     @Test
-    public void testIdentifyExtremes_ZeroEstimate_PP010() {
+    public void PP_010_testZeroEstimate() {
         List<Estimate> estimates = Arrays.asList(
                 new Estimate("Dev A", 1),
                 new Estimate("Dev B", 0),
                 new Estimate("Dev C", 5)
         );
+        List<String> result = planningPoker.identifyExtremes(estimates);
         List<String> expected = Arrays.asList("Dev B", "Dev C");
-        List<String> actual = planningPoker.identifyExtremes(estimates);
-        assertEquals(expected, actual);
+        assertEquals(expected, result);
+    }
+
+    // Método auxiliar para assertThrows, pois o JUnit 4 não o tem nativamente como o JUnit 5.
+    // Este método simula o comportamento de assertThrows para exceções.
+    private static Throwable assertThrows(Class<? extends Throwable> expectedType, Runnable runnable) {
+        try {
+            runnable.run();
+            fail("Expected " + expectedType.getSimpleName() + " to be thrown, but nothing was thrown.");
+        } catch (Throwable actualException) {
+            if (expectedType.isInstance(actualException)) {
+                return actualException;
+            } else {
+                fail("Expected " + expectedType.getSimpleName() + " to be thrown, but " + actualException.getClass().getSimpleName() + " was thrown instead.");
+            }
+        }
+        return null; // Should not reach here
     }
 }
