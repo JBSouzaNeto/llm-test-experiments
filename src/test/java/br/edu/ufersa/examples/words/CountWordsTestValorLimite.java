@@ -267,7 +267,6 @@ public class CountWordsTestValorLimite {
      * Entrada: "Caminhões e ônibus são pesados."
      * Saída Esperada: 1 (ônibus)
      * Ambiente: Qualquer ambiente de execução compatível com o programa CountWords.
-
     @Test
     public void testTW016_UnicodeCharacters() {
         String input = "Caminhões e ônibus são pesados.";
