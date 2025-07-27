@@ -94,7 +94,6 @@ public class StringUtilsTestValorLimite {
      * Portanto, a saída esperada seria {"hello</"}.
      * A saída esperada fornecida no PDF ("staphelloca open close""</a>""") parece não estar alinhada com o código.
      * Vou seguir o que o código faria.
-
     @Test
     public void testTC005_SingleCharOpenTag() {
         String str = "<a>hello</a>";
@@ -134,7 +133,6 @@ public class StringUtilsTestValorLimite {
      * `pos` = 7 + 1 = 8.
      * `str.indexOf("<a>", 8)` não encontra "<a>". O loop termina.
      * Portanto, a saída esperada é {"hell"}.
-
     @Test
     public void testTC007_SingleCharCloseTag() {
         String str = "<a>hello</a>";
