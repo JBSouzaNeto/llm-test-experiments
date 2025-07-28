@@ -3,7 +3,6 @@ package br.edu.ufersa.examples.triangle;
  * script: https://g.co/gemini/share/87b06cc779ae
  * automatizado: https://g.co/gemini/share/63be01fc6470
  */
-
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class TriangleTypeTestCoberturaRamificacao {
